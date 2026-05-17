@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Frontend Experience</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:black;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+.fade{
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+.box{
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+width:90%;
+max-width:420px;
+z-index:2;
+}
+
+img{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #ff2e63;
+box-shadow:0 0 20px #ff2e63;
+animation:zoom 3s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+margin:10px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:12px;
+margin:10px;
+width:80%;
+font-size:16px;
+}
+
+.hidden{
+display:none;
+}
+
+.big{
+font-size:24px;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="song.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="box fade" id="p1">
+<h2>🔐 Unlock The Experience</h2>
+
+<input id="pass" placeholder="Enter Password">
+
+<br>
+
+<button onclick="next1()">Unlock 🚀</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="box hidden fade" id="p2">
+
+<img src="photo.jpg.png">
+
+<h3>Creative Coding Setup 💻</h3>
+
+<p>Interactive Frontend Web Project ✨</p>
+
+<button onclick="next2()">Continue 🚀</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="box hidden fade" id="p3">
+
+<p id="typing"></p>
+
+<button onclick="next3()">Continue 🚀</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="box hidden fade" id="p4">
+
+<h3>Interactive UI Effects ✨</h3>
+
+<p>Built with animations and transitions 🚀</p>
+
+<button onclick="next4()">Next 🚀</button>
+
+<button id="no">Move Me 😄</button>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="box hidden fade" id="p5">
+
+<h3>Frontend Development Project 💻</h3>
+
+<p>Created using HTML, CSS, and JavaScript.</p>
+
+<button onclick="next5()">Continue 🚀</button>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="box hidden fade" id="p6">
+
+<h3>Creative Web Experience 🌌</h3>
+
+<p>Typing effects, glowing animations, and music integration.</p>
+
+<button onclick="next6()">Next 🚀</button>
+
+</div>
+
+<!-- PAGE 7 -->
+<div class="box hidden fade" id="p7">
+
+<h3>Project Showcase 🚀</h3>
+
+<p>Aesthetic interactive web design with animations.</p>
+
+<button onclick="next7()">Finish 🚀</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+<div class="box hidden fade" id="p8">
+
+<div class="big">
+
+Thank You For Visiting ✨
+<br><br>
+
+Interactive Frontend Experience
+<br><br>
+
+Built using HTML, CSS & JavaScript 🚀
+
+</div>
+
+</div>
+
+<script>
+
+function next1(){
+
+let v = pass.value.toLowerCase();
+
+if(v=="unlock" || v=="code"){
+
+p1.classList.add("hidden");
+p2.classList.remove("hidden");
+
+music.play();
+
+}
+
+}
+
+function next2(){
+
+p2.classList.add("hidden");
+p3.classList.remove("hidden");
+
+typeMsg();
+
+}
+
+function next3(){
+
+p3.classList.add("hidden");
+p4.classList.remove("hidden");
+
+}
+
+function next4(){
+
+p4.classList.add("hidden");
+p5.classList.remove("hidden");
+
+}
+
+function next5(){
+
+p5.classList.add("hidden");
+p6.classList.remove("hidden");
+
+}
+
+function next6(){
+
+p6.classList.add("hidden");
+p7.classList.remove("hidden");
+
+}
+
+function next7(){
+
+p7.classList.add("hidden");
+p8.classList.remove("hidden");
+
+}
+
+function typeMsg(){
+
+let text=`Welcome to this interactive frontend experience ✨
+
+This project was developed using HTML, CSS, and JavaScript.
+
+It includes:
+• Smooth animations
+• Typing effects
+• Interactive buttons
+• Music integration
+• Aesthetic UI design
+
+Designed to improve frontend development skills
+and create an engaging user experience 🚀`;
+
+let i=0;
+
+typing.innerHTML="";
+
+function type(){
+
+if(i<text.length){
+
+typing.innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+
+}
+
+type();
+
+}
+
+no.addEventListener("mouseover",()=>{
+
+no.style.transform=
+`translate(${Math.random()*200-100}px,
+${Math.random()*200-100}px)`;
+
+});
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=
+(Math.random()*20+15)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+
+},300);
+
+</script>
+
+</body>
+</html>
